@@ -1,0 +1,25 @@
+# Core dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic>=2.5.0
+pydantic-settings==2.1.0
+
+
+# Audio processing
+whisper-openai==1.0
+yt-dlp==2023.11.16
+pydub==0.25.1
+ffmpeg-python==0.2.0
+
+# Utilities
+aiofiles==23.2.1
+loguru==0.7.2
+tqdm==4.66.1
+python-multipart==0.0.6
+
+# Optional cloud services
+openai==1.3.0
+google-cloud-speech==2.22.0
+
+# CLI
+argparse==1.4.0
