@@ -19,11 +19,10 @@ class TranscriptionService(ABC):
 
 class WhisperLocalService(TranscriptionService):
     def __init__(self):
-        self.model = whisper.load_model(settings.WHISPER_MODEL_SIZE)
+        self.model = whisper.load_model(settings.WHISPER_MODEL_SIZE, device=settings.DEVICE)
     
     async def transcribe(self, audio_path: str, language: Optional[str] = None):
         try:
-            # Executar em thread separada para não bloquear
             loop = asyncio.get_event_loop()
             
             # ✅ CORRIGIDO: Removido word_timestamps e usando parâmetros corretos
@@ -33,7 +32,6 @@ class WhisperLocalService(TranscriptionService):
                     audio_path, 
                     language=language,
                     verbose=False,
-                    # word_timestamps foi removido, usamos task para forçar timestamps
                     task="transcribe"
                 )
             )
@@ -97,7 +95,7 @@ class OpenAIService(TranscriptionService):
             language=getattr(transcript, 'language', 'en')
         )
 
-class TranscriptionFactory:
+class TranscriptionServiceFactory:
     @staticmethod
     def get_service(model_type: ModelType) -> TranscriptionService:
         if model_type == ModelType.WHISPER_LOCAL:
